@@ -58,8 +58,7 @@ Create a text file containing the **1-based indices of slices to exclude from ev
 
 ```text
 # Annotated training slices to remove from scoring
-50, 100, 150
-200
+50, 100, 150, 200
 ```
 
 See [examples/exclude_slices.txt](examples/exclude_slices.txt). Commas, spaces, and newlines are separators; text after `#` is ignored.
@@ -101,15 +100,6 @@ python segmentation_metrics.py \
 ## Metric definitions
 
 Metrics are calculated independently for each class against all other labels. True positive (TP), false positive (FP), and false negative (FN) voxel counts are accumulated across the evaluated domain before calculating the ratios. Results are not averages of per-slice scores.
-
-| Metric | Definition |
-|---|---|
-| Dice | 2 TP / (2 TP + FP + FN) |
-| Precision | TP / (TP + FP) |
-| Recall | TP / (TP + FN) |
-| IoU | TP / (TP + FP + FN) |
-
-A ratio with a zero denominator is undefined and written as an empty CSV field.
 
 ### 3D HD95
 
