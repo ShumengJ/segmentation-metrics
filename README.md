@@ -155,13 +155,26 @@ The recommended multipage format is read slice by slice. Surface indices and nea
 
 `--jobs` controls parallel prediction files and `--workers` controls nearest-neighbor search threads. Both default to 1. Increase them cautiously on memory-constrained systems.
 
-## Tests
+## Example: Mouse mandible
+
+The [mouse mandible example](examples/mouse_mandible) contains five nonconsecutive annotated slices from a mouse mandible specimen used in the manuscript cited below. The three TIFFs contain the reference (GT) segmentation and the predictions from the naïve and wizard models. All three have matching dimensions of 5 × 475 × 209 (Z × Y × X).
+
+- [Reference segmentation (GT)](examples/mouse_mandible/mouse%20mandible%205%20slices%20GT.tiff)
+- [Naïve model prediction](examples/mouse_mandible/mouse%20mandible%205%20slices%20Naive%20pred.tiff)
+- [Wizard model prediction](examples/mouse_mandible/mouse%20mandible%205%20slices%20Wizard%20pred.tiff)
+
+The label IDs are 1 = background, 2 = bone, 3 = dentin, and 4 = enamel. Run the following from the repository root to compare both predictions against the reference segmentation:
 
 ```bash
-python -m unittest discover -s tests -v
+python segmentation_metrics.py \
+  --data-dir examples/mouse_mandible \
+  --gt "mouse mandible 5 slices GT.tiff" \
+  --labels background,bone,dentin,enamel \
+  --domain full --hd95 2d \
+  --output-dir results/mouse_mandible
 ```
 
-Tests compare the optimized distance algorithm against brute-force nearest-neighbor distances, verify overlap metrics, assess excluded slices and missing classes, and exercise the TIFF command-line workflow using generated synthetic volumes. No specimen scans or research data are included.
+The five slices are treated independently for HD95, with overlap metrics accumulated across all five slices. The repository's automated workflow runs this example and verifies the output on Python 3.10 and 3.12.
 
 ## Citation
 
