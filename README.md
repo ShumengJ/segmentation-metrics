@@ -4,6 +4,8 @@ A command-line tool for evaluating multiclass 2D/3D segmentation results from la
 
 The tool supports full-volume evaluation and evaluation after excluding annotated training slices. It can calculate HD95 either on 3D surfaces or on 2D contours within individual slices.
 
+This repository accompanies the manuscript **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth**, submitted to *Bone* (see [Citation and license](#citation-and-license)).
+
 ## Installation
 
 Python 3.10 or newer is required. Install the dependencies in a virtual environment:
@@ -163,4 +165,8 @@ Tests compare the optimized distance algorithm against brute-force nearest-neigh
 
 ## Citation and license
 
-If you use this software in academic work, please cite it using the repository's [CITATION.cff](CITATION.cff). The software is distributed under the [MIT License](LICENSE).
+If you use this software in academic work, please cite the associated manuscript:
+
+Shumeng Jia, Hubert M. Taïeb, Jun Xiao, Tuguldur Tuvshinbayar, Parastoo Asadi, Arnaud Benchetrite, Seyedmahdi Hosseinitabatabaei, Daniel J. Buss, Helen Bond Plylar, Caio Sorrentino dos Santos, Lance Frazer, Julian Balanta Melo, Marc D. McKee, Meir M. Barak, Nicolas Piché, Benjamin Provencher, and Natalie Reznikov. **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth.** Manuscript submitted to *Bone*.
+
+The software is distributed under the [MIT License](LICENSE).
