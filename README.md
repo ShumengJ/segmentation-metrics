@@ -4,8 +4,6 @@ A command-line tool for evaluating multiclass 2D/3D segmentation results from la
 
 The tool supports full-volume evaluation and evaluation after excluding annotated training slices. It can calculate HD95 either on 3D surfaces or on 2D contours within individual slices.
 
-This repository accompanies the manuscript **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth** (see [Citation](#citation)).
-
 ## Installation
 
 Python 3.10 or newer is required. Install the dependencies in a virtual environment:
