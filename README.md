@@ -4,7 +4,7 @@ A command-line tool for evaluating multiclass 2D/3D segmentation results from la
 
 The tool supports full-volume evaluation and evaluation after excluding annotated training slices. It can calculate HD95 either on 3D surfaces or on 2D contours within individual slices.
 
-This repository accompanies the manuscript **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth**, submitted to *Bone* (see [Citation and license](#citation-and-license)).
+This repository accompanies the manuscript **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth**, submitted to *Bone* (see [Citation](#citation)).
 
 ## Installation
 
@@ -163,10 +163,12 @@ python -m unittest discover -s tests -v
 
 Tests compare the optimized distance algorithm against brute-force nearest-neighbor distances, verify overlap metrics, assess excluded slices and missing classes, and exercise the TIFF command-line workflow using generated synthetic volumes. No specimen scans or research data are included.
 
-## Citation and license
+## Citation
 
-If you use this software in academic work, please cite the associated manuscript:
+If you use this material, please cite the article:
 
-Shumeng Jia, Hubert M. Taïeb, Jun Xiao, Tuguldur Tuvshinbayar, Parastoo Asadi, Arnaud Benchetrite, Seyedmahdi Hosseinitabatabaei, Daniel J. Buss, Helen Bond Plylar, Caio Sorrentino dos Santos, Lance Frazer, Julian Balanta Melo, Marc D. McKee, Meir M. Barak, Nicolas Piché, Benjamin Provencher, and Natalie Reznikov. **Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth.** Manuscript submitted to *Bone*.
+> Jia, S., Taïeb, H. M., Xiao, J., Tuvshinbayar, T., Asadi, P., Benchetrite, A., Hosseinitabatabaei, S., Buss, D. J., Plylar, H. B., dos Santos, C. S., Frazer, L., Balanta Melo, J., McKee, M. D., Barak, M. M., Piché, N., Provencher, B., & Reznikov, N. *Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth*. Manuscript submitted to *Bone*.
+
+## License
 
 The software is distributed under the [MIT License](LICENSE).
