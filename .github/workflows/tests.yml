@@ -1,4 +1,4 @@
-name: Tests
+name: Mouse mandible example
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  validate-specimen:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -19,4 +19,56 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
+      - name: Evaluate the manuscript specimen
+        run: |
+          python segmentation_metrics.py \
+            --data-dir examples/mouse_mandible \
+            --gt "mouse mandible 5 slices GT.tiff" \
+            --labels background,bone,dentin,enamel \
+            --domain full --hd95 2d \
+            --output-dir results/mouse_mandible
+      - name: Verify specimen outputs
+        run: |
+          python - <<'PY'
+          import csv
+          import math
+          from pathlib import Path
+
+          import numpy as np
+          import tifffile
+
+          data = Path("examples/mouse_mandible")
+          output = Path("results/mouse_mandible")
+          labels = {1: "background", 2: "bone", 3: "dentin", 4: "enamel"}
+          predictions = ["mouse mandible 5 slices Naive pred.tiff",
+                         "mouse mandible 5 slices Wizard pred.tiff"]
+          gt = tifffile.imread(data / "mouse mandible 5 slices GT.tiff")
+          assert gt.shape == (5, 475, 209)
+          with (output / "metrics.csv").open(newline="") as f:
+              rows = list(csv.DictReader(f))
+          assert len(rows) == 8
+          assert {(r["prediction"], int(r["class_id"])) for r in rows} == {
+              (name, label) for name in predictions for label in labels
+          }
+          for name in predictions:
+              pred = tifffile.imread(data / name)
+              assert pred.shape == gt.shape
+              for row in (r for r in rows if r["prediction"] == name):
+                  label = int(row["class_id"])
+                  assert row["class"] == labels[label]
+                  assert row["domain"] == "full" and row["hd95"] == "2d"
+                  assert int(row["evaluated_slices"]) == 5
+                  assert int(row["evaluated_voxels"]) == gt.size
+                  a, b = gt == label, pred == label
+                  tp, ng, npred = int((a & b).sum()), int(a.sum()), int(b.sum())
+                  for key, num, den in (
+                      ("dice", 2 * tp, ng + npred),
+                      ("precision", tp, npred),
+                      ("recall", tp, ng),
+                      ("iou", tp, ng + npred - tp),
+                  ):
+                      assert math.isclose(float(row[key]), num / den, abs_tol=1e-12) if den else row[key] == ""
+                  if name == predictions[0] and label == 3:
+                      assert npred == 0 and row["hd95_pooled_vox"] == "inf"
+          print("Verified eight class-level metric rows against the manuscript TIFFs.")
+          PY
