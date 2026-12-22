@@ -31,14 +31,16 @@ scans/
 ```
 
 - One prediction per TIFF; the script evaluates every other TIFF in the folder. The search is not recursive. Do not place raw grayscale scans or unrelated TIFFs in this folder.
-- Use an upright, **uint8 grayscale label volume** with every voxel assigned a class ID from 1 through the number of classes. Background, if evaluated, must also be a labeled class. Zero-based, RGB, and multichannel segmentations must be converted beforehand.
+- Use an upright, **uint8 grayscale label volume** with every voxel assigned a class ID from 1 through the number of classes. Background must have its own class ID and is evaluated like any other class. Zero-based, RGB, and multichannel segmentations must be converted beforehand.
 - Reference and prediction volumes must have identical dimensions and be spatially aligned. The script cannot verify registration.
-- The recommended format for large volumes is a multipage TIFF with one grayscale XY plane per Z slice. A single grayscale volumetric ZYX TIFF page is also supported. Time series and multichannel OME/ImageJ inputs are not supported.
+- The recommended format for large volumes is a multipage TIFF with one grayscale XY plane per Z slice. For 3D evaluation, consecutive TIFF pages must represent consecutive spatial Z slices, not time points or channels. A single grayscale volumetric ZYX TIFF page is also supported. For 2D evaluation, nonconsecutive annotated slices may be stored in a TIFF stack in matching order across the reference and predictions. Time series and multichannel OME/ImageJ inputs are not supported.
 - The order in `--labels` corresponds to integer label IDs 1, 2, 3, etc. For example, use `--labels background,bone` when background = 1 and bone = 2.
 
 The script validates all input slices, including those excluded from evaluation.
 
 ## Usage
+
+**Use `--hd95 3d` for spatially continuous 3D volumes and `--hd95 2d` for individual 2D images or sets of nonconsecutive annotated slices.** Overlap metrics are accumulated across all evaluated pixels or voxels regardless of the selected HD95 mode.
 
 ### Full-volume evaluation
 
