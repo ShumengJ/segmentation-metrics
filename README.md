@@ -167,7 +167,8 @@ Tests compare the optimized distance algorithm against brute-force nearest-neigh
 
 If you use this material, please cite the article:
 
-> Jia, S., Taïeb, H. M., Xiao, J., Tuvshinbayar, T., Asadi, P., Benchetrite, A., Hosseinitabatabaei, S., Buss, D. J., Plylar, H. B., dos Santos, C. S., Frazer, L., Balanta Melo, J., McKee, M. D., Barak, M. M., Piché, N., Provencher, B., & Reznikov, N. *Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth*. Manuscript submitted to *Bone*.
+> Jia, S., Taïeb, H. M., Xiao, J., Tuvshinbayar, T., Asadi, P., Benchetrite, A., Hosseinitabatabaei, S., Buss, D. J., Plylar, H. B., dos Santos, C. S., Frazer, L., Balanta Melo, J., McKee, M. D., Barak, M. M., Piché, N., Provencher, B., & Reznikov, N. *Pretrained segmentation wizards for a practical deep learning-assisted segmentation workflow of bones and teeth*. Manuscript in review at *Bone*: BONE-D-26-00773
+
 
 ## License
 
