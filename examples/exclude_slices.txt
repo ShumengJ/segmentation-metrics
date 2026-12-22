@@ -1,0 +1,8 @@
+# Example only: training/annotation slices to remove from evaluation.
+# Indices are 1-based. Commas, spaces, and newlines are separators.
+# Blank lines and text after # are ignored.
+# --exclude-margin 0 removes only the listed slices.
+# --exclude-margin 2 removes each listed slice and two neighboring slices
+# on either side (clipped to the volume; overlapping windows are merged).
+
+50, 100, 150, 200
