@@ -1,6 +1,6 @@
 # Segmentation metrics for labeled TIFF volumes
 
-A command-line tool for evaluating multiclass 2D/3D segmentation results from labeled TIFF volumes, including micro-CT data. Each prediction is compared with a reference segmentation (ground truth), and Dice, precision, recall, intersection over union (IoU), and the 95th-percentile Hausdorff distance (HD95) are reported separately for each class.
+A command-line tool for evaluating multiclass 2D and 3D segmentations stored as labeled TIFF images. Each prediction is compared with a reference segmentation (ground truth), and Dice, precision, recall, intersection over union (IoU), and the 95th-percentile Hausdorff distance (HD95) are reported separately for each class.
 
 The tool supports full-volume evaluation and evaluation after excluding annotated training slices. It can calculate HD95 either on 3D surfaces or on 2D contours within individual slices.
 
